@@ -1,58 +1,64 @@
 # ToDoList App
 
-A simple iOS task manager built with Swift and UIKit.  
-The app allows users to create, edit, and delete tasks, search and filter them, and synchronizes data with a remote API using Core Data for local persistence.
+**ToDoList** — приложение для управления задачами, разработанное на **Swift** и **UIKit**. 
 
-[Figma mockup](https://www.figma.com/design/ElcIDP3PIp5iOE4dCtPGmd/Задачи?node-id=0-1&p=f&t=nUny2SToYzzvGKJc-0)
+Позволяет создавать, редактировать и удалять задачи, выполнять поиск и фильтрацию, а также синхронизировать данные с удаленным REST API. Для локального хранения используется **Core Data**, благодаря чему приложение работает даже без подключения к интернету.
 
-[JSON API](https://dummyjson.com/todos)
+## Дизайн и API
 
-## Screenshots
+- **Макет в Figma:** https://www.figma.com/design/ElcIDP3PIp5iOE4dCtPGmd/Задачи?node-id=0-1&p=f&t=nUny2SToYzzvGKJc-0
+- **REST API:** https://dummyjson.com/todos
+
+## Скриншоты
 
 <img width="1300" height="782" alt="Image" src="https://github.com/user-attachments/assets/1ff45a7d-27cd-4918-a0a6-510e8553d53c" />
 
-## Features
+## Возможности
 
-- **Task Management:** Create, read, edit, and delete tasks.
-- **Task Details:** Each task includes a title, description, creation date, and completion status.
-- **Offline First:** Uses Core Data for local persistence. Tasks are available without an internet connection.
-- **API Synchronization:** Fetches and syncs tasks with a REST API on first launch.
-- **Search & Filter:** Find tasks by text or filter by completion status.
-- **Asynchronous Operations:** Network and database operations run on background threads using GCD to keep the UI responsive.
+- **Управление задачами** — создание, просмотр, редактирование и удаление задач.
+- **Подробная информация** — каждая задача содержит заголовок, описание, дату создания и статус выполнения.
+- **Offline First** — данные сохраняются локально с помощью **Core Data**, поэтому доступны даже без подключения к интернету.
+- **Синхронизация с API** — при первом запуске приложение получает задачи с REST API и сохраняет их локально.
+- **Поиск и фильтрация** — поиск по тексту и фильтрация по статусу выполнения.
+- **Асинхронная обработка** — сетевые запросы и операции с базой данных выполняются в фоновых потоках с использованием **GCD**, что обеспечивает плавную работу интерфейса.
 
-## Tech Stack
+## Технический стек
 
-- **UIKit** with programmatic Auto Layout
-- **Core Data** for local persistence
-- **URLSession** for networking
-- **REST API** integration
-- **GCD (Grand Central Dispatch)** for background threading
-- **VIPER** architecture
+- **Swift**
+- **UIKit** (программная верстка с Auto Layout)
+- **VIPER (View–Interactor–Presenter–Entity–Router)**
+- **Core Data** — локальное хранение данных
+- **URLSession** — сетевые запросы
+- **REST API**
+- **Grand Central Dispatch (GCD)** — многопоточность
 
-## Architecture
+## Архитектура
 
-The project follows the **VIPER (View-Interactor-Presenter-Entity-Router)** architecture pattern:
+Проект реализован с использованием архитектуры **VIPER**, которая разделяет приложение на независимые модули:
 
-- **View:** UIKit views and ViewControllers. Passes user actions to the Presenter.
-- **Interactor:** Contains business logic. Manages Core Data and network operations.
-- **Presenter:** Prepares data for the View and handles View logic.
-- **Entity:** Simple data models (Core Data entities and Codable structs).
-- **Router:** Handles navigation between screens.
+- **View** — отображает интерфейс и передает действия пользователя презентеру.
+- **Interactor** — содержит бизнес-логику, отвечает за работу с сетью и Core Data.
+- **Presenter** — подготавливает данные для отображения и управляет логикой представления.
+- **Entity** — модели данных (`Codable` и сущности Core Data).
+- **Router** — отвечает за навигацию между экранами.
 
-## Key Implementation Details
+Каждый модуль (например, список задач или экран редактирования) имеет собственные компоненты **View**, **Interactor**, **Presenter**, **Entity** и **Router**, что делает код масштабируемым, удобным для сопровождения и тестирования.
 
-- **Offline Mode:** When the app launches, the Interactor tries to fetch data from the API. On success, it updates Core Data. If the network is unavailable, it shows cached data.
-- **Background Tasks:** Network requests and Core Data saves run on background queues using GCD, so the UI never freezes.
-- **Core Data Stack:** A custom stack manager encapsulates the persistent container, saving, and fetching logic.
-- **VIPER Separation:** Each module (e.g., Task List, Task Detail) has its own View, Interactor, Presenter, Entity, and Router, making the code modular and testable.
+## Особенности реализации
 
-## Installation
+- **Поддержка офлайн-режима** — при запуске приложение пытается получить данные с API. Если запрос успешен, локальная база обновляется. При отсутствии сети отображаются сохраненные данные.
+- **Фоновая обработка** — сетевые запросы и сохранение данных в Core Data выполняются в отдельных потоках, благодаря чему интерфейс остается отзывчивым.
+- **Собственный Core Data Stack** — реализован отдельный менеджер, инкапсулирующий работу с `NSPersistentContainer`, сохранением и получением данных.
+- **Модульная архитектура** — независимые VIPER-модули упрощают тестирование и дальнейшее развитие проекта.
 
-**Via terminal:**
-- git clone https://github.com/rfhfv/ToDoList.git
-- cd ToDoList
-- open ToDoList.xcodeproj
+## Установка
 
-## About
+```bash
+git clone https://github.com/rfhfv/ToDoList.git
+cd ToDoList
+open ToDoList.xcodeproj
+```
 
-A simple iOS task manager built with Swift. Features include adding, editing, and deleting tasks, search and filtering, Core Data local storage, and API synchronization. Uses VIPER architecture and GCD for concurrency.
+## О проекте
+
+Приложение демонстрирует разработку современного iOS-приложения с использованием **UIKit**, **Core Data**, **REST API** и архитектуры **VIPER**. Основной акцент сделан на разделении ответственности между слоями, поддержке офлайн-режима, работе с многопоточностью и удобстве дальнейшего масштабирования проекта.
